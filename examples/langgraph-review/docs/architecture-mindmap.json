@@ -1,0 +1,521 @@
+{
+  "repo_name": "langgraph",
+  "total_files": 545,
+  "total_loc": 215464,
+  "total_tests": 255,
+  "primary_language": "Python",
+  "languages": {
+    "Python": 209657,
+    "JSON": 3712,
+    "Markdown": 1638,
+    "TypeScript": 257,
+    "YAML": 182,
+    "JavaScript": 18
+  },
+  "language_files": {
+    "Python": 485,
+    "JSON": 30,
+    "Markdown": 16,
+    "TypeScript": 7,
+    "YAML": 6,
+    "JavaScript": 1
+  },
+  "branches": [
+    {
+      "name": "libs/langgraph",
+      "files": 169,
+      "loc": 103215,
+      "tests": 80,
+      "primary_lang": "Python",
+      "leaves": [
+        "tests",
+        "pregel",
+        "stream",
+        "_internal",
+        "fanout_to_subgraph"
+      ]
+    },
+    {
+      "name": "libs/sdk-py",
+      "files": 142,
+      "loc": 37900,
+      "tests": 83,
+      "primary_lang": "Python",
+      "leaves": [
+        "streaming",
+        "_async",
+        "_sync",
+        "tests",
+        "bind_tools"
+      ]
+    },
+    {
+      "name": "libs/cli",
+      "files": 110,
+      "loc": 28039,
+      "tests": 31,
+      "primary_lang": "Python",
+      "leaves": [
+        "langgraph_cli",
+        "unit_tests",
+        "cli",
+        "schemas",
+        "add_descriptions_to_schema"
+      ]
+    },
+    {
+      "name": "libs/prebuilt",
+      "files": 28,
+      "loc": 13118,
+      "tests": 20,
+      "primary_lang": "Python",
+      "leaves": [
+        "tests",
+        "prebuilt",
+        "AgentState",
+        "AgentStatePydantic",
+        "AgentStateWithStructuredResponse"
+      ]
+    },
+    {
+      "name": "libs/checkpoint",
+      "files": 25,
+      "loc": 10255,
+      "tests": 7,
+      "primary_lang": "Python",
+      "leaves": [
+        "tests",
+        "base",
+        "memory",
+        "serde",
+        "BaseCache"
+      ]
+    },
+    {
+      "name": "libs/checkpoint-postgres",
+      "files": 22,
+      "loc": 9678,
+      "tests": 12,
+      "primary_lang": "Python",
+      "leaves": [
+        "postgres",
+        "tests",
+        "checkpoint-postgres",
+        "AsyncPostgresSaver",
+        "list"
+      ]
+    }
+  ],
+  "all_modules": [
+    {
+      "name": "libs/langgraph",
+      "files": 169,
+      "loc": 103215,
+      "tests": 80,
+      "primary_lang": "Python",
+      "symbols": [
+        "fanout_to_subgraph",
+        "OverallState",
+        "JokeInput",
+        "JokeOutput",
+        "JokeState",
+        "fanout_to_subgraph_sync",
+        "continue_to_jokes",
+        "pydantic_state"
+      ]
+    },
+    {
+      "name": "libs/sdk-py",
+      "files": 142,
+      "loc": 37900,
+      "tests": 83,
+      "primary_lang": "Python",
+      "symbols": [
+        "bind_tools",
+        "State",
+        "echo",
+        "AgentState",
+        "search",
+        "call_tool",
+        "ask_human",
+        "SubState"
+      ]
+    },
+    {
+      "name": "libs/cli",
+      "files": 110,
+      "loc": 28039,
+      "tests": 31,
+      "primary_lang": "Python",
+      "symbols": [
+        "add_descriptions_to_schema",
+        "generate_schema",
+        "main",
+        "MyContextMiddleware",
+        "AgentContext",
+        "AgentState",
+        "should_continue",
+        "call_model"
+      ]
+    },
+    {
+      "name": "libs/prebuilt",
+      "files": 28,
+      "loc": 13118,
+      "tests": 20,
+      "primary_lang": "Python",
+      "symbols": [
+        "AgentState",
+        "AgentStatePydantic",
+        "AgentStateWithStructuredResponse",
+        "AgentStateWithStructuredResponsePydantic",
+        "create_react_agent",
+        "ModelContext",
+        "select_model",
+        "check_weather"
+      ]
+    },
+    {
+      "name": "libs/checkpoint",
+      "files": 25,
+      "loc": 10255,
+      "tests": 7,
+      "primary_lang": "Python",
+      "symbols": [
+        "BaseCache",
+        "get",
+        "set",
+        "clear",
+        "InMemoryCache",
+        "RedisCache",
+        "UUID",
+        "subsec"
+      ]
+    },
+    {
+      "name": "libs/checkpoint-postgres",
+      "files": 22,
+      "loc": 9678,
+      "tests": 12,
+      "primary_lang": "Python",
+      "symbols": [
+        "AsyncPostgresSaver",
+        "list",
+        "get_tuple",
+        "put",
+        "put_writes",
+        "delete_thread",
+        "prune",
+        "get_delta_channel_history"
+      ]
+    },
+    {
+      "name": "libs/checkpoint-sqlite",
+      "files": 20,
+      "loc": 8119,
+      "tests": 11,
+      "primary_lang": "Python",
+      "symbols": [
+        "SqliteCache",
+        "get",
+        "set",
+        "clear",
+        "AsyncSqliteSaver",
+        "get_tuple",
+        "list",
+        "put"
+      ]
+    },
+    {
+      "name": "libs/checkpoint-conformance",
+      "files": 19,
+      "loc": 3606,
+      "tests": 11,
+      "primary_lang": "Python",
+      "symbols": [
+        "Capability",
+        "DetectedCapabilities",
+        "from_instance",
+        "RegisteredCheckpointer",
+        "checkpointer_test",
+        "decorator",
+        "ProgressCallbacks",
+        "default"
+      ]
+    },
+    {
+      "name": "examples",
+      "files": 4,
+      "loc": 815,
+      "tests": 0,
+      "primary_lang": "Python",
+      "symbols": [
+        "langchain_to_openai_messages",
+        "create_simulated_user",
+        "add_messages",
+        "SimulationState",
+        "create_chat_simulator",
+        "ext_hook",
+        "decode_blob",
+        "delta_unwrap"
+      ]
+    },
+    {
+      "name": "docs",
+      "files": 2,
+      "loc": 514,
+      "tests": 0,
+      "primary_lang": "JSON",
+      "symbols": [
+        "is_allowed_llms_url",
+        "fetch_canonical_llms_txt",
+        "generate_redirects"
+      ]
+    },
+    {
+      "name": "root-config",
+      "files": 3,
+      "loc": 194,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "libs/sdk-js",
+      "files": 1,
+      "loc": 11,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    }
+  ],
+  "external_dependencies": [
+    "pip:requests",
+    "pip:langchain_anthropic",
+    "pip:langchain_openai",
+    "pip:langchain_community",
+    "pip:requests",
+    "pip:langchain_anthropic",
+    "pip:langchain_openai",
+    "pip:langchain_community",
+    "npm:@langchain/core",
+    "npm:@langchain/langgraph",
+    "npm:@js-monorepo-example/shared",
+    "npm:@langchain/core",
+    "npm:@langchain/langgraph",
+    "pip:langchain-core",
+    "pip:-e ."
+  ],
+  "hotspots": [
+    {
+      "path": "libs/langgraph/tests/test_pregel.py",
+      "module": "libs/langgraph",
+      "lang": "Python",
+      "loc": 9977,
+      "is_test": true,
+      "symbols": [
+        "test_graph_validation",
+        "State",
+        "bad_reducer",
+        "BadReducerState",
+        "node_b"
+      ]
+    },
+    {
+      "path": "libs/langgraph/tests/test_pregel_async.py",
+      "module": "libs/langgraph",
+      "lang": "Python",
+      "loc": 9918,
+      "is_test": true,
+      "symbols": [
+        "FaultyGetCheckpointer",
+        "FaultyPutCheckpointer",
+        "FaultyPutWritesCheckpointer",
+        "FaultyVersionCheckpointer",
+        "get_next_version"
+      ]
+    },
+    {
+      "path": "libs/langgraph/tests/test_large_cases.py",
+      "module": "libs/langgraph",
+      "lang": "Python",
+      "loc": 6963,
+      "is_test": true,
+      "symbols": [
+        "test_invoke_two_processes_in_out_interrupt",
+        "test_fork_always_re_runs_nodes",
+        "test_conditional_state_graph",
+        "AgentState",
+        "ToolState"
+      ]
+    },
+    {
+      "path": "libs/langgraph/langgraph/pregel/main.py",
+      "module": "libs/langgraph",
+      "lang": "Python",
+      "loc": 4589,
+      "is_test": false,
+      "symbols": [
+        "NodeBuilder",
+        "subscribe_only",
+        "subscribe_to",
+        "read_from",
+        "do"
+      ]
+    },
+    {
+      "path": "libs/langgraph/tests/test_large_cases_async.py",
+      "module": "libs/langgraph",
+      "lang": "Python",
+      "loc": 4049,
+      "is_test": true,
+      "symbols": [
+        "AgentState",
+        "search_api",
+        "agent_parser",
+        "execute_tools",
+        "should_continue"
+      ]
+    },
+    {
+      "path": "libs/langgraph/tests/test_time_travel.py",
+      "module": "libs/langgraph",
+      "lang": "Python",
+      "loc": 4003,
+      "is_test": true,
+      "symbols": [
+        "State",
+        "test_replay_reruns_nodes_after_checkpoint",
+        "node_a",
+        "node_b",
+        "test_replay_from_final_checkpoint_is_noop"
+      ]
+    },
+    {
+      "path": "libs/cli/tests/unit_tests/test_config.py",
+      "module": "libs/cli",
+      "lang": "Python",
+      "loc": 3814,
+      "is_test": true,
+      "symbols": [
+        "test_validate_config",
+        "test_validate_config_rejects_git_http_url_userinfo",
+        "test_validate_config_file_reports_source_for_git_http_url_userinfo",
+        "test_config_to_docker_rejects_git_http_url_userinfo_in_node_files",
+        "test_config_to_docker_allows_node_git_urls_without_http_userinfo"
+      ]
+    },
+    {
+      "path": "libs/langgraph/tests/test_time_travel_async.py",
+      "module": "libs/langgraph",
+      "lang": "Python",
+      "loc": 3211,
+      "is_test": true,
+      "symbols": [
+        "State",
+        "node_a",
+        "node_b",
+        "node_a",
+        "node_a"
+      ]
+    },
+    {
+      "path": "libs/cli/langgraph_cli/deploy.py",
+      "module": "libs/cli",
+      "lang": "Python",
+      "loc": 3163,
+      "is_test": false,
+      "symbols": [
+        "BuildResult",
+        "ById",
+        "ByName",
+        "ByAgent",
+        "Listener"
+      ]
+    },
+    {
+      "path": "libs/langgraph/tests/test_retry.py",
+      "module": "libs/langgraph",
+      "lang": "Python",
+      "loc": 2985,
+      "is_test": true,
+      "symbols": [
+        "test_should_retry_on_single_exception",
+        "test_should_retry_on_sequence_of_exceptions",
+        "test_should_retry_on_subclass_of_exception",
+        "CustomError",
+        "test_should_retry_on_callable"
+      ]
+    },
+    {
+      "path": "libs/prebuilt/tests/test_tool_node.py",
+      "module": "libs/prebuilt",
+      "lang": "Python",
+      "loc": 2629,
+      "is_test": true,
+      "symbols": [
+        "tool1",
+        "tool5",
+        "test_tool_node_error_handling_default_invocation",
+        "test_tool_node_error_handling_default_exception",
+        "handle_all"
+      ]
+    },
+    {
+      "path": "libs/langgraph/langgraph/pregel/_loop.py",
+      "module": "libs/langgraph",
+      "lang": "Python",
+      "loc": 2222,
+      "is_test": false,
+      "symbols": [
+        "DuplexStream",
+        "PregelLoop",
+        "put_writes",
+        "accept_push",
+        "schedule_error_handler"
+      ]
+    },
+    {
+      "path": "libs/prebuilt/tests/test_react_agent.py",
+      "module": "libs/prebuilt",
+      "lang": "Python",
+      "loc": 2156,
+      "is_test": true,
+      "symbols": [
+        "test_no_prompt",
+        "test_system_message_prompt",
+        "test_string_prompt",
+        "test_callable_prompt",
+        "prompt"
+      ]
+    },
+    {
+      "path": "libs/prebuilt/langgraph/prebuilt/tool_node.py",
+      "module": "libs/prebuilt",
+      "lang": "Python",
+      "loc": 2082,
+      "is_test": false,
+      "symbols": [
+        "my_tool",
+        "is_invalid_resume",
+        "ToolCallRequest",
+        "override",
+        "handler"
+      ]
+    },
+    {
+      "path": "libs/sdk-py/langgraph_sdk/_async/stream.py",
+      "module": "libs/sdk-py",
+      "lang": "Python",
+      "loc": 2037,
+      "is_test": false,
+      "symbols": [
+        "InterruptPayload",
+        "RunModule",
+        "with_timeout",
+        "ScopedStreamHandle",
+        "ToolCallHandle"
+      ]
+    }
+  ]
+}

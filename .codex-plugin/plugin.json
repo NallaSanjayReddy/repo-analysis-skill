@@ -1,0 +1,17 @@
+{
+  "name": "repo-architecture-mindmap",
+  "displayName": "Repo Architecture Mind Map & Indexed Docs Generator",
+  "version": "1.0.0",
+  "description": "Review any GitHub or local source code repository to generate a cross-linked 5-file Markdown index plus animated architecture mind maps in GIF, MP4, and PNG formats.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Nalla Sanjay Reddy"
+  },
+  "homepage": "https://github.com/sanjay/repo-architecture-mindmap-skill",
+  "repository": "https://github.com/sanjay/repo-architecture-mindmap-skill",
+  "suggestedPrompts": [
+    "Analyze this GitHub repo and generate an indexed Markdown knowledge base plus GIF and MP4 architecture mind maps",
+    "Review the architecture of our repository and render an animated MP4 and GIF mind map",
+    "Create a 5-file architectural review and visual mind map for a local module"
+  ]
+}

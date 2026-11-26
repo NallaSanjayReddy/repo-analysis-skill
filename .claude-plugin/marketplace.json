@@ -1,0 +1,13 @@
+{
+  "name": "repo-architecture-mindmap-marketplace",
+  "description": "Marketplace for Repo Architecture Mind Map & Indexed Docs Generator",
+  "owner": { "name": "Nalla Sanjay Reddy" },
+  "plugins": [
+    {
+      "name": "repo-architecture-mindmap",
+      "description": "Review any GitHub or local source code repository to generate a cross-linked 5-file Markdown index plus animated GIF, MP4, and PNG mind maps.",
+      "version": "1.0.0",
+      "source": "./"
+    }
+  ]
+}

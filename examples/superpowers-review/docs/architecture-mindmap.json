@@ -1,0 +1,448 @@
+{
+  "repo_name": "superpowers",
+  "total_files": 184,
+  "total_loc": 32628,
+  "total_tests": 70,
+  "primary_language": "Shell",
+  "languages": {
+    "Markdown": 19966,
+    "Shell": 9016,
+    "JavaScript": 2842,
+    "Python": 495,
+    "TypeScript": 158,
+    "JSON": 130,
+    "YAML": 21
+  },
+  "language_files": {
+    "Markdown": 107,
+    "Shell": 53,
+    "JavaScript": 10,
+    "JSON": 7,
+    "Python": 5,
+    "YAML": 1,
+    "TypeScript": 1
+  },
+  "branches": [
+    {
+      "name": "tests",
+      "files": 65,
+      "loc": 10755,
+      "tests": 65,
+      "primary_lang": "Shell",
+      "leaves": [
+        "brainstorm-server",
+        "claude-code",
+        "codex-plugin-sync",
+        "opencode",
+        "http"
+      ]
+    },
+    {
+      "name": "docs",
+      "files": 31,
+      "loc": 8734,
+      "tests": 1,
+      "primary_lang": "Markdown",
+      "leaves": [
+        "specs",
+        "plans",
+        "porting-to-a-new-harness.md",
+        "README.opencode.md"
+      ]
+    },
+    {
+      "name": "skills/writing-skills",
+      "files": 9,
+      "loc": 2796,
+      "tests": 2,
+      "primary_lang": "JavaScript",
+      "leaves": [
+        "references",
+        "writing-skills",
+        "extractDotBlocks",
+        "blocks",
+        "regex"
+      ]
+    },
+    {
+      "name": "root-config",
+      "files": 10,
+      "loc": 2350,
+      "tests": 0,
+      "primary_lang": "JavaScript",
+      "leaves": [
+        "RELEASE-NOTES.md",
+        "README.md",
+        "CODE_OF_CONDUCT.md",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "name": "scripts",
+      "files": 5,
+      "loc": 1384,
+      "tests": 0,
+      "primary_lang": "Shell",
+      "leaves": [
+        "sync-to-codex-plugin.sh",
+        "package-codex-plugin.sh",
+        "bump-version.sh",
+        "lint-shell.sh"
+      ]
+    },
+    {
+      "name": "skills/brainstorming",
+      "files": 6,
+      "loc": 1141,
+      "tests": 0,
+      "primary_lang": "Shell",
+      "leaves": [
+        "brainstorming",
+        "scripts",
+        "MIN_RECONNECT_MS",
+        "MAX_RECONNECT_MS",
+        "TOMBSTONE_AFTER_MS"
+      ]
+    }
+  ],
+  "all_modules": [
+    {
+      "name": "tests",
+      "files": 65,
+      "loc": 10755,
+      "tests": 65,
+      "primary_lang": "Shell",
+      "symbols": [
+        "http",
+        "WebSocket",
+        "fs",
+        "path",
+        "assert",
+        "SERVER_PATH",
+        "TEST_PORT",
+        "TEST_DIR"
+      ]
+    },
+    {
+      "name": "docs",
+      "files": 31,
+      "loc": 8734,
+      "tests": 1,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/writing-skills",
+      "files": 9,
+      "loc": 2796,
+      "tests": 2,
+      "primary_lang": "Markdown",
+      "symbols": [
+        "extractDotBlocks",
+        "blocks",
+        "regex",
+        "content",
+        "nameMatch",
+        "name",
+        "extractGraphBody",
+        "match"
+      ]
+    },
+    {
+      "name": "root-config",
+      "files": 10,
+      "loc": 2350,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "scripts",
+      "files": 5,
+      "loc": 1384,
+      "tests": 0,
+      "primary_lang": "Shell",
+      "symbols": []
+    },
+    {
+      "name": "skills/brainstorming",
+      "files": 6,
+      "loc": 1141,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": [
+        "MIN_RECONNECT_MS",
+        "MAX_RECONNECT_MS",
+        "TOMBSTONE_AFTER_MS",
+        "nextReconnectDelay",
+        "sessionKey",
+        "websocketUrl",
+        "key",
+        "reloadAfterRecovery"
+      ]
+    },
+    {
+      "name": "skills/subagent-driven-development",
+      "files": 11,
+      "loc": 1018,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/systematic-debugging",
+      "files": 6,
+      "loc": 919,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": [
+        "to",
+        "waitForEvent",
+        "startTime",
+        "check",
+        "events",
+        "event",
+        "waitForEventCount"
+      ]
+    },
+    {
+      "name": "skills/diagnosing-superpowers",
+      "files": 20,
+      "loc": 876,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/test-driven-development",
+      "files": 2,
+      "loc": 528,
+      "tests": 2,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/using-superpowers",
+      "files": 8,
+      "loc": 395,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/executing-plans",
+      "files": 1,
+      "loc": 323,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/requesting-code-review",
+      "files": 2,
+      "loc": 293,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/finishing-a-development-branch",
+      "files": 1,
+      "loc": 225,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/receiving-code-review",
+      "files": 1,
+      "loc": 205,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/writing-plans",
+      "files": 1,
+      "loc": 204,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/dispatching-parallel-agents",
+      "files": 1,
+      "loc": 167,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/using-git-worktrees",
+      "files": 1,
+      "loc": 167,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "skills/verification-before-completion",
+      "files": 1,
+      "loc": 120,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "hooks",
+      "files": 2,
+      "loc": 28,
+      "tests": 0,
+      "primary_lang": "JSON",
+      "symbols": []
+    }
+  ],
+  "external_dependencies": [
+    "npm:ws"
+  ],
+  "hotspots": [
+    {
+      "path": "RELEASE-NOTES.md",
+      "module": "root-config",
+      "lang": "Markdown",
+      "loc": 1611,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "skills/writing-skills/references/anthropic-best-practices.md",
+      "module": "skills/writing-skills",
+      "lang": "Markdown",
+      "loc": 1150,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "docs/plans/2025-11-22-opencode-support-implementation.md",
+      "module": "docs",
+      "lang": "Markdown",
+      "loc": 1095,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "docs/porting-to-a-new-harness.md",
+      "module": "docs",
+      "lang": "Markdown",
+      "loc": 850,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "tests/claude-code/test-sdd-workspace.sh",
+      "module": "tests",
+      "lang": "Shell",
+      "loc": 838,
+      "is_test": true,
+      "symbols": []
+    },
+    {
+      "path": "tests/codex-plugin-sync/test-sync-to-codex-plugin.sh",
+      "module": "tests",
+      "lang": "Shell",
+      "loc": 786,
+      "is_test": true,
+      "symbols": []
+    },
+    {
+      "path": "docs/plans/2025-11-28-skills-improvements-from-user-feedback.md",
+      "module": "docs",
+      "lang": "Markdown",
+      "loc": 711,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "tests/brainstorm-server/server.test.js",
+      "module": "tests",
+      "lang": "JavaScript",
+      "loc": 656,
+      "is_test": true,
+      "symbols": [
+        "http",
+        "WebSocket",
+        "fs",
+        "path",
+        "assert"
+      ]
+    },
+    {
+      "path": "docs/plans/2026-01-17-visual-brainstorming.md",
+      "module": "docs",
+      "lang": "Markdown",
+      "loc": 571,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-06-sdd-plan-scoped-workspace-eval-results.md",
+      "module": "docs",
+      "lang": "Markdown",
+      "loc": 543,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "docs/superpowers/specs/2026-08-27-diagnosing-superpowers-design.md",
+      "module": "docs",
+      "lang": "Markdown",
+      "loc": 532,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "tests/brainstorm-server/lifecycle.test.js",
+      "module": "tests",
+      "lang": "JavaScript",
+      "loc": 515,
+      "is_test": true,
+      "symbols": [
+        "WebSocket",
+        "fs",
+        "path",
+        "assert",
+        "SERVER"
+      ]
+    },
+    {
+      "path": "scripts/sync-to-codex-plugin.sh",
+      "module": "scripts",
+      "lang": "Shell",
+      "loc": 472,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "tests/hooks/test-session-start.sh",
+      "module": "tests",
+      "lang": "Shell",
+      "loc": 412,
+      "is_test": true,
+      "symbols": []
+    },
+    {
+      "path": "tests/brainstorm-server/ws-protocol.test.js",
+      "module": "tests",
+      "lang": "JavaScript",
+      "loc": 407,
+      "is_test": true,
+      "symbols": [
+        "assert",
+        "crypto",
+        "path",
+        "SERVER_PATH",
+        "runTests"
+      ]
+    }
+  ]
+}

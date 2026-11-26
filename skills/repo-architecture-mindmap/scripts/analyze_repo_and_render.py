@@ -78,7 +78,7 @@ def scan_repository(repo_path: Path, repo_label: str):
         # Determine logical subsystem/module bucket
         if len(parts) == 0:
             mod_name = "root-config"
-        elif parts[0] in ("src", "app", "packages", "modules", "skills") and len(parts) >= 2:
+        elif parts[0] in ("src", "app", "libs", "packages", "modules", "skills", "services", "crates", "plugins") and len(parts) >= 2:
             mod_name = f"{parts[0]}/{parts[1]}"
         else:
             mod_name = parts[0]

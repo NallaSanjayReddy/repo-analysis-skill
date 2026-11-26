@@ -1,0 +1,16 @@
+{
+  "repo_name": "my-service-repo",
+  "total_files": 42,
+  "total_loc": 6400,
+  "total_tests": 18,
+  "primary_language": "Python",
+  "languages": { "Python": 5200, "SQL": 800, "YAML": 400 },
+  "language_files": { "Python": 30, "SQL": 8, "YAML": 4 },
+  "branches": [
+    { "name": "api/routes", "files": 12, "loc": 2100, "tests": 6, "primary_lang": "Python", "leaves": ["users.py", "auth.py", "health.py"] },
+    { "name": "core/services", "files": 18, "loc": 3100, "tests": 12, "primary_lang": "Python", "leaves": ["billing.py", "events.py", "worker.py"] }
+  ],
+  "all_modules": [],
+  "external_dependencies": ["pip:fastapi", "pip:sqlalchemy"],
+  "hotspots": []
+}

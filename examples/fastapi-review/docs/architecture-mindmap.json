@@ -1,0 +1,400 @@
+{
+  "repo_name": "fastapi",
+  "total_files": 2981,
+  "total_loc": 395761,
+  "total_tests": 817,
+  "primary_language": "Python",
+  "languages": {
+    "Markdown": 253327,
+    "Python": 136367,
+    "YAML": 5420,
+    "JavaScript": 614,
+    "Shell": 33
+  },
+  "language_files": {
+    "Markdown": 1725,
+    "Python": 1233,
+    "YAML": 14,
+    "Shell": 5,
+    "JavaScript": 4
+  },
+  "branches": [
+    {
+      "name": "docs",
+      "files": 1712,
+      "loc": 256756,
+      "tests": 92,
+      "primary_lang": "JavaScript",
+      "leaves": [
+        "tutorial",
+        "advanced",
+        "docs",
+        "deployment",
+        "setupTermynal"
+      ]
+    },
+    {
+      "name": "tests",
+      "files": 658,
+      "loc": 99390,
+      "tests": 658,
+      "primary_lang": "Python",
+      "leaves": [
+        "test_include_router_defaults_overrides.py",
+        "test_telemetry",
+        "test_body",
+        "test_form",
+        "forwardref_method"
+      ]
+    },
+    {
+      "name": "fastapi",
+      "files": 54,
+      "loc": 23805,
+      "tests": 1,
+      "primary_lang": "Python",
+      "leaves": [
+        "routing.py",
+        "applications.py",
+        "param_functions.py",
+        "dependencies",
+        "FastAPI"
+      ]
+    },
+    {
+      "name": "docs_src",
+      "files": 488,
+      "loc": 9178,
+      "tests": 23,
+      "primary_lang": "Python",
+      "leaves": [
+        "security",
+        "dependencies",
+        "query_params_str_validations",
+        "sql_databases",
+        "Item"
+      ]
+    },
+    {
+      "name": "scripts",
+      "files": 67,
+      "loc": 5983,
+      "tests": 43,
+      "primary_lang": "Python",
+      "leaves": [
+        "data",
+        "docs.py",
+        "doc_parsing_utils.py",
+        "general-llm-prompt.md",
+        "main"
+      ]
+    },
+    {
+      "name": "root-config",
+      "files": 2,
+      "loc": 649,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "leaves": [
+        "README.md",
+        ".pre-commit-config.yaml"
+      ]
+    }
+  ],
+  "all_modules": [
+    {
+      "name": "docs",
+      "files": 1712,
+      "loc": 256756,
+      "tests": 92,
+      "primary_lang": "Markdown",
+      "symbols": [
+        "setupTermynal",
+        "progressLiteralStart",
+        "promptLiteralStart",
+        "customPromptLiteralStart",
+        "termynalActivateClass",
+        "createTermynals",
+        "text",
+        "lines"
+      ]
+    },
+    {
+      "name": "tests",
+      "files": 658,
+      "loc": 99390,
+      "tests": 658,
+      "primary_lang": "Python",
+      "symbols": [
+        "forwardref_method",
+        "ForwardRefModel",
+        "non_operation",
+        "non_decorated_route",
+        "get_text",
+        "get_id",
+        "get_str_id",
+        "get_int_id"
+      ]
+    },
+    {
+      "name": "fastapi",
+      "files": 54,
+      "loc": 23805,
+      "tests": 1,
+      "primary_lang": "Python",
+      "symbols": [
+        "FastAPI",
+        "Item",
+        "build_middleware_stack",
+        "openapi",
+        "setup",
+        "add_api_route",
+        "frontend",
+        "api_route"
+      ]
+    },
+    {
+      "name": "docs_src",
+      "files": 488,
+      "loc": 9178,
+      "tests": 23,
+      "primary_lang": "Python",
+      "symbols": [
+        "Item",
+        "Message",
+        "test_read_main",
+        "test_websocket",
+        "test_read_items",
+        "test_read_item",
+        "test_read_item_bad_token",
+        "test_read_nonexistent_item"
+      ]
+    },
+    {
+      "name": "scripts",
+      "files": 67,
+      "loc": 5983,
+      "tests": 43,
+      "primary_lang": "Python",
+      "symbols": [
+        "main",
+        "Settings",
+        "LinkData",
+        "strip_markdown_links",
+        "VisibleTextExtractor",
+        "handle_data",
+        "extract_visible_text",
+        "slugify"
+      ]
+    },
+    {
+      "name": "root-config",
+      "files": 2,
+      "loc": 649,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    }
+  ],
+  "external_dependencies": [],
+  "hotspots": [
+    {
+      "path": "docs/en/docs/release-notes.md",
+      "module": "docs",
+      "lang": "Markdown",
+      "loc": 7973,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "tests/test_include_router_defaults_overrides.py",
+      "module": "tests",
+      "lang": "Python",
+      "loc": 7304,
+      "is_test": true,
+      "symbols": [
+        "ResponseLevel0",
+        "ResponseLevel1",
+        "ResponseLevel2",
+        "ResponseLevel3",
+        "ResponseLevel4"
+      ]
+    },
+    {
+      "path": "fastapi/routing.py",
+      "module": "fastapi",
+      "lang": "Python",
+      "loc": 6963,
+      "is_test": false,
+      "symbols": [
+        "request_response",
+        "websocket_session",
+        "wrapper",
+        "get_request_handler",
+        "get_websocket_app"
+      ]
+    },
+    {
+      "path": "fastapi/applications.py",
+      "module": "fastapi",
+      "lang": "Python",
+      "loc": 5132,
+      "is_test": false,
+      "symbols": [
+        "FastAPI",
+        "Item",
+        "build_middleware_stack",
+        "openapi",
+        "setup"
+      ]
+    },
+    {
+      "path": "fastapi/param_functions.py",
+      "module": "fastapi",
+      "lang": "Python",
+      "loc": 2605,
+      "is_test": false,
+      "symbols": [
+        "Path",
+        "Query",
+        "Header",
+        "Cookie",
+        "Body"
+      ]
+    },
+    {
+      "path": "docs/en/data/translation_reviewers.yml",
+      "module": "docs",
+      "lang": "YAML",
+      "loc": 1885,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "tests/test_generate_unique_id_function.py",
+      "module": "tests",
+      "lang": "Python",
+      "loc": 1699,
+      "is_test": true,
+      "symbols": [
+        "custom_generate_unique_id",
+        "custom_generate_unique_id2",
+        "custom_generate_unique_id3",
+        "Item",
+        "Message"
+      ]
+    },
+    {
+      "path": "fastapi/dependencies/utils.py",
+      "module": "fastapi",
+      "lang": "Python",
+      "loc": 1513,
+      "is_test": false,
+      "symbols": [
+        "ensure_multipart_is_installed",
+        "get_parameterless_sub_dependant",
+        "get_flat_params",
+        "get_typed_signature",
+        "get_typed_annotation"
+      ]
+    },
+    {
+      "path": "tests/test_frontend.py",
+      "module": "tests",
+      "lang": "Python",
+      "loc": 1415,
+      "is_test": true,
+      "symbols": [
+        "write_file",
+        "record_dependency",
+        "dependency",
+        "test_frontend_exact_prefix_path_serves_index",
+        "test_apirouter_frontend_with_router_prefix_and_frontend_subpath"
+      ]
+    },
+    {
+      "path": "tests/test_application.py",
+      "module": "tests",
+      "lang": "Python",
+      "loc": 1285,
+      "is_test": true,
+      "symbols": [
+        "test_get_path",
+        "test_swagger_ui",
+        "test_swagger_ui_oauth2_redirect",
+        "test_redoc",
+        "test_enum_status_code_response"
+      ]
+    },
+    {
+      "path": "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+      "module": "tests",
+      "lang": "Python",
+      "loc": 1261,
+      "is_test": true,
+      "symbols": [
+        "test_empty_string_uses_default",
+        "Model",
+        "read_parameter",
+        "read_model",
+        "test_empty_integer_uses_default"
+      ]
+    },
+    {
+      "path": "tests/test_router_include_context.py",
+      "module": "tests",
+      "lang": "Python",
+      "loc": 1162,
+      "is_test": true,
+      "symbols": [
+        "dependency_a",
+        "dependency_b",
+        "dependency_c",
+        "unique_id_b",
+        "test_iter_route_contexts_returns_direct_route_context"
+      ]
+    },
+    {
+      "path": "tests/test_response_model_as_return_annotation.py",
+      "module": "tests",
+      "lang": "Python",
+      "loc": 1121,
+      "is_test": true,
+      "symbols": [
+        "BaseUser",
+        "User",
+        "DBUser",
+        "Item",
+        "no_response_model_no_annotation_return_model"
+      ]
+    },
+    {
+      "path": "tests/test_dependency_concurrency.py",
+      "module": "tests",
+      "lang": "Python",
+      "loc": 948,
+      "is_test": true,
+      "symbols": [
+        "semaphore_for",
+        "enter",
+        "exit",
+        "synchronous",
+        "sync_generator"
+      ]
+    },
+    {
+      "path": "tests/test_openapi_separate_input_output_schemas.py",
+      "module": "tests",
+      "lang": "Python",
+      "loc": 883,
+      "is_test": true,
+      "symbols": [
+        "SubItem",
+        "Item",
+        "WithComputedField",
+        "computed_field",
+        "DataclassWithComputedField"
+      ]
+    }
+  ]
+}
