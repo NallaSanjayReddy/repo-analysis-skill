@@ -12,7 +12,24 @@ An open-source agentic skill & multi-harness plugin that reviews **any GitHub re
    - **`architecture_mindmap.mp4`** — Full HD 24fps H.264 video (`1920 × 1080`, `yuv420p`) with smooth branch growth and travelling signal pulses.
    - **`architecture_mindmap.png`** — High-resolution (`1920 × 1080`) static editorial Mind Map poster.
 
-![LangGraph Automated Architecture Mind Map](./examples/langgraph-review/visuals/architecture_mindmap.png)
+---
+
+## Animated Mind Map Examples (GIF Showcase)
+
+### 1. `langchain-ai/langgraph` (Python Monorepo — 545 Files, 215,464 LOC)
+![LangGraph Animated Architecture Mind Map](./examples/langgraph-review/visuals/architecture_mindmap.gif)
+
+### 2. `fastapi/fastapi` (Python API Framework — 2,981 Files, 395,761 LOC)
+![FastAPI Animated Architecture Mind Map](./examples/fastapi-review/visuals/architecture_mindmap.gif)
+
+### 3. `obra/superpowers` (Agentic Skills Framework)
+![Superpowers Animated Architecture Mind Map](./examples/superpowers-review/visuals/architecture_mindmap.gif)
+
+### 4. `pgvector/pgvector` (C / SQL PostgreSQL Vector Extension)
+![pgvector Animated Architecture Mind Map](./examples/pgvector-review/visuals/architecture_mindmap.gif)
+
+### 5. `ai-agent-platform-sample` (Polyglot Python / TypeScript / SQL Platform)
+![AI Agent Platform Animated Architecture Mind Map](./examples/ai-agent-platform-sample/visuals/architecture_mindmap.gif)
 
 ---
 
