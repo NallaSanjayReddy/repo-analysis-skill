@@ -1,0 +1,212 @@
+{
+  "repo_name": "enterprise-ai-agent-platform",
+  "total_files": 248,
+  "total_loc": 42680,
+  "total_tests": 74,
+  "primary_language": "Python / TypeScript",
+  "languages": {
+    "Python": 24800,
+    "TypeScript (React)": 11200,
+    "SQL": 3400,
+    "YAML": 1980,
+    "Markdown": 1300
+  },
+  "language_files": {
+    "Python": 132,
+    "TypeScript (React)": 68,
+    "SQL": 18,
+    "YAML": 16,
+    "Markdown": 14
+  },
+  "branches": [
+    {
+      "name": "services/agent-orchestrator",
+      "files": 58,
+      "loc": 11420,
+      "tests": 22,
+      "primary_lang": "Python",
+      "leaves": [
+        "planner_loop.py",
+        "subagent_router.py",
+        "mcp_client.py",
+        "tool_registry.py",
+        "session_state.py"
+      ]
+    },
+    {
+      "name": "services/pgvector-rag-engine",
+      "files": 42,
+      "loc": 8940,
+      "tests": 16,
+      "primary_lang": "Python / SQL",
+      "leaves": [
+        "hnsw_indexer.py",
+        "hybrid_rrf_search.sql",
+        "halfvec_embedder.py",
+        "chunk_ingestor.py",
+        "markitdown_loader.py"
+      ]
+    },
+    {
+      "name": "workflows/airflow-dags",
+      "files": 34,
+      "loc": 6120,
+      "tests": 12,
+      "primary_lang": "Python",
+      "leaves": [
+        "etl_embeddings_dag.py",
+        "eval_benchmark_dag.py",
+        "dataset_triggers.py",
+        "deferrable_sensors.py"
+      ]
+    },
+    {
+      "name": "security/guardrails-gateway",
+      "files": 29,
+      "loc": 5380,
+      "tests": 14,
+      "primary_lang": "Python",
+      "leaves": [
+        "nemo_rails_check.py",
+        "pii_redactor.py",
+        "pre_tool_git_hook.py",
+        "jwt_auth_filter.py"
+      ]
+    },
+    {
+      "name": "web/agent-studio-ui",
+      "files": 64,
+      "loc": 8920,
+      "tests": 8,
+      "primary_lang": "TypeScript (React)",
+      "leaves": [
+        "ChatWorkspace.tsx",
+        "MindMapCanvas.tsx",
+        "TraceTimeline.tsx",
+        "ApprovalModal.tsx"
+      ]
+    },
+    {
+      "name": "infra/docker-k8s-deploy",
+      "files": 21,
+      "loc": 1900,
+      "tests": 2,
+      "primary_lang": "YAML",
+      "leaves": [
+        "docker-compose.yml",
+        "pgvector-init.sql",
+        "n8n-queue-worker.yaml",
+        "prometheus-slo.yaml"
+      ]
+    }
+  ],
+  "all_modules": [
+    {
+      "name": "services/agent-orchestrator",
+      "files": 58,
+      "loc": 11420,
+      "tests": 22,
+      "primary_lang": "Python",
+      "symbols": [
+        "AgentOrchestrator",
+        "SubagentRouter",
+        "MCPClientPool",
+        "ToolExecutionGuard"
+      ]
+    },
+    {
+      "name": "services/pgvector-rag-engine",
+      "files": 42,
+      "loc": 8940,
+      "tests": 16,
+      "primary_lang": "Python / SQL",
+      "symbols": [
+        "PgVectorHybridStore",
+        "HalfVecEmbedder",
+        "RRFQueryBuilder",
+        "MarkItDownIngestor"
+      ]
+    },
+    {
+      "name": "web/agent-studio-ui",
+      "files": 64,
+      "loc": 8920,
+      "tests": 8,
+      "primary_lang": "TypeScript (React)",
+      "symbols": [
+        "ChatWorkspace",
+        "MindMapCanvas",
+        "TraceTimeline",
+        "SkillSelector"
+      ]
+    },
+    {
+      "name": "workflows/airflow-dags",
+      "files": 34,
+      "loc": 6120,
+      "tests": 12,
+      "primary_lang": "Python",
+      "symbols": [
+        "etl_customer_embeddings",
+        "nightly_eval_suite",
+        "DatasetOutletTrigger"
+      ]
+    },
+    {
+      "name": "security/guardrails-gateway",
+      "files": 29,
+      "loc": 5380,
+      "tests": 14,
+      "primary_lang": "Python",
+      "symbols": [
+        "NeMoGuardrailsMiddleware",
+        "DetectPIIValidator",
+        "GitSafetyHook"
+      ]
+    }
+  ],
+  "external_dependencies": [
+    "pip:fastapi",
+    "pip:pgvector",
+    "pip:sqlalchemy",
+    "pip:apache-airflow",
+    "pip:nemoguardrails",
+    "pip:guardrails-ai",
+    "pip:markitdown",
+    "npm:react",
+    "npm:next",
+    "npm:tailwindcss"
+  ],
+  "hotspots": [
+    {
+      "path": "services/agent-orchestrator/planner_loop.py",
+      "module": "services/agent-orchestrator",
+      "lang": "Python",
+      "loc": 640,
+      "symbols": [
+        "AgentOrchestrator",
+        "run_turn_loop"
+      ]
+    },
+    {
+      "path": "services/pgvector-rag-engine/hnsw_indexer.py",
+      "module": "services/pgvector-rag-engine",
+      "lang": "Python",
+      "loc": 510,
+      "symbols": [
+        "PgVectorHybridStore",
+        "execute_rrf_search"
+      ]
+    },
+    {
+      "path": "security/guardrails-gateway/nemo_rails_check.py",
+      "module": "security/guardrails-gateway",
+      "lang": "Python",
+      "loc": 445,
+      "symbols": [
+        "NeMoGuardrailsMiddleware",
+        "check_tool_call"
+      ]
+    }
+  ]
+}

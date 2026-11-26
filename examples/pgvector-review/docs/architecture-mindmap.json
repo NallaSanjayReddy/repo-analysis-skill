@@ -1,0 +1,226 @@
+{
+  "repo_name": "pgvector",
+  "total_files": 81,
+  "total_loc": 19750,
+  "total_tests": 14,
+  "primary_language": "C",
+  "languages": {
+    "C": 14387,
+    "SQL": 3673,
+    "Markdown": 1641,
+    "JSON": 49
+  },
+  "language_files": {
+    "SQL": 57,
+    "C": 21,
+    "Markdown": 2,
+    "JSON": 1
+  },
+  "branches": [
+    {
+      "name": "src",
+      "files": 21,
+      "loc": 14387,
+      "tests": 0,
+      "primary_lang": "C",
+      "leaves": [
+        "hnswutils.c",
+        "vector.c",
+        "hnswbuild.c",
+        "halfvec.c"
+      ]
+    },
+    {
+      "name": "sql",
+      "files": 43,
+      "loc": 2336,
+      "tests": 0,
+      "primary_lang": "SQL",
+      "leaves": [
+        "vector.sql",
+        "vector--0.6.2--0.7.0.sql",
+        "vector--0.8.6--0.8.7.sql",
+        "vector--0.4.4--0.5.0.sql"
+      ]
+    },
+    {
+      "name": "root-config",
+      "files": 3,
+      "loc": 1690,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "leaves": [
+        "README.md",
+        "CHANGELOG.md",
+        "META.json"
+      ]
+    },
+    {
+      "name": "test",
+      "files": 14,
+      "loc": 1337,
+      "tests": 14,
+      "primary_lang": "SQL",
+      "leaves": [
+        "sql"
+      ]
+    }
+  ],
+  "all_modules": [
+    {
+      "name": "src",
+      "files": 21,
+      "loc": 14387,
+      "tests": 0,
+      "primary_lang": "C",
+      "symbols": []
+    },
+    {
+      "name": "sql",
+      "files": 43,
+      "loc": 2336,
+      "tests": 0,
+      "primary_lang": "SQL",
+      "symbols": []
+    },
+    {
+      "name": "root-config",
+      "files": 3,
+      "loc": 1690,
+      "tests": 0,
+      "primary_lang": "Markdown",
+      "symbols": []
+    },
+    {
+      "name": "test",
+      "files": 14,
+      "loc": 1337,
+      "tests": 14,
+      "primary_lang": "SQL",
+      "symbols": []
+    }
+  ],
+  "external_dependencies": [],
+  "hotspots": [
+    {
+      "path": "src/hnswutils.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 1706,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "README.md",
+      "module": "root-config",
+      "lang": "Markdown",
+      "loc": 1365,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/vector.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 1272,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/hnswbuild.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 1231,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/halfvec.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 1229,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "sql/vector.sql",
+      "module": "sql",
+      "lang": "SQL",
+      "loc": 1217,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/sparsevec.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 1154,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/ivfbuild.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 1124,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/hnswvacuum.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 965,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/hnswinsert.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 860,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/ivfscan.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 745,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/halfutils.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 605,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/hnsw.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 600,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "sql/vector--0.6.2--0.7.0.sql",
+      "module": "sql",
+      "lang": "SQL",
+      "loc": 569,
+      "is_test": false,
+      "symbols": []
+    },
+    {
+      "path": "src/ivfkmeans.c",
+      "module": "src",
+      "lang": "C",
+      "loc": 537,
+      "is_test": false,
+      "symbols": []
+    }
+  ]
+}
