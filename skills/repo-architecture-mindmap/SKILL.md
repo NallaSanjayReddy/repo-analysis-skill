@@ -71,6 +71,8 @@ Outputs generated automatically:
 - **`uml_<type>.png`** — High-resolution `1920 × 1080` static hand-drawn UML diagram.
 - **`uml_<type>.gif`** — Looping `1280 × 720` animated activation/flow GIF.
 - **`uml_<type>.mp4`** — Full HD `1920 × 1080` 24fps H.264 video (`yuv420p`).
+
+> **Format Rule:** When the user asks directly for a `.gif`, generate only the `.gif` (do not emit a separate `.png` file unless explicitly requested).
 ### Supported Diagram Structures (Pick Based on User Requirement)
 
 | User Requirement | Script & `diagram_type` | Key Visual Symbols & Animation |
