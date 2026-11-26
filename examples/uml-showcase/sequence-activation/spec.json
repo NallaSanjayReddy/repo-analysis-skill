@@ -1,0 +1,22 @@
+{
+  "diagram_type": "sequence",
+  "title": "AGENTIC RAG REQUEST FLOW",
+  "subtitle": "User Stickman -> API Gateway -> Guardrails Shield -> Agent Orchestrator -> pgvector DB Cylinder",
+  "actors": [
+    {"id": "user", "label": "Developer (User)", "kind": "user"},
+    {"id": "api", "label": "FastAPI Gateway", "kind": "service"},
+    {"id": "guard", "label": "NeMo Guardrails", "kind": "shield"},
+    {"id": "agent", "label": "LangGraph Agent", "kind": "service"},
+    {"id": "db", "label": "pgvector Postgres", "kind": "database"}
+  ],
+  "messages": [
+    {"from": "user",  "to": "api",   "label": "POST /v1/review-repo", "type": "sync"},
+    {"from": "api",   "to": "guard", "label": "check_input_rails(prompt)", "type": "sync"},
+    {"from": "guard", "to": "api",   "label": "ALLOW (no PII / injection)", "type": "return"},
+    {"from": "api",   "to": "agent", "label": "invoke_graph(repo_url)", "type": "sync"},
+    {"from": "agent", "to": "db",    "label": "SELECT halfvec <=> $1 (HNSW)", "type": "sync"},
+    {"from": "db",    "to": "agent", "label": "Top-10 RRF Chunks", "type": "return"},
+    {"from": "agent", "to": "api",   "label": "5-File MD Index + MindMap", "type": "return"},
+    {"from": "api",   "to": "user",  "label": "200 OK (Docs + GIF/MP4)", "type": "return"}
+  ]
+}

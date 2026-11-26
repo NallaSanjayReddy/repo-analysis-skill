@@ -1,0 +1,23 @@
+{
+  "diagram_type": "activity",
+  "title": "AUTOMATED CODE REVIEW & CI GATE",
+  "subtitle": "Start -> AST Scan -> Security Audit -> Decision Diamond -> Pass/Merge vs Fix Loop",
+  "nodes": [
+    {"id": "start",   "label": "Start",              "kind": "start",    "x": 180,  "y": 540},
+    {"id": "scan",    "label": "Scan Repo & AST",    "kind": "action",   "x": 450,  "y": 540},
+    {"id": "sec",     "label": "Security Audit",     "kind": "action",   "x": 790,  "y": 540},
+    {"id": "gate",    "label": "Checks Pass?",       "kind": "decision", "x": 1150, "y": 540},
+    {"id": "fix",     "label": "Auto-Fix & Retest",  "kind": "action",   "x": 1150, "y": 270},
+    {"id": "render",  "label": "Render Docs & MP4",  "kind": "action",   "x": 1520, "y": 540},
+    {"id": "end",     "label": "End",                "kind": "end",      "x": 1780, "y": 540}
+  ],
+  "edges": [
+    {"from": "start",  "to": "scan",   "guard": ""},
+    {"from": "scan",   "to": "sec",    "guard": ""},
+    {"from": "sec",    "to": "gate",   "guard": ""},
+    {"from": "gate",   "to": "fix",    "guard": "[No: Findings]"},
+    {"from": "fix",    "to": "sec",    "guard": "[Re-verify]"},
+    {"from": "gate",   "to": "render", "guard": "[Yes: Clean]"},
+    {"from": "render", "to": "end",    "guard": ""}
+  ]
+}

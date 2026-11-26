@@ -48,5 +48,19 @@ class TestRepoArchitectureMindmap(unittest.TestCase):
             self.assertGreater(ir["total_files"], 0)
             self.assertGreater(ir["total_loc"], 0)
 
+
+    def test_renders_excalidraw_uml_sequence_and_activity(self):
+        uml_script = REPO_ROOT / "skills" / "repo-architecture-mindmap" / "scripts" / "render_uml_excalidraw.py"
+        seq_spec = REPO_ROOT / "examples" / "uml-showcase" / "sequence-activation" / "spec.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "uml_out"
+            subprocess.run(
+                [sys.executable, str(uml_script), "--spec", str(seq_spec), "--output", str(out_dir)],
+                capture_output=True, text=True, check=True
+            )
+            for fname in ["uml_sequence.excalidraw", "uml_sequence.png", "uml_sequence.gif", "uml_sequence.mp4"]:
+                p = out_dir / fname
+                self.assertTrue(p.exists() and p.stat().st_size > 1000, f"Missing UML artifact {fname}")
+
 if __name__ == "__main__":
     unittest.main()

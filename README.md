@@ -31,6 +31,12 @@ An open-source agentic skill & multi-harness plugin that reviews **any GitHub re
 ### 5. `ai-agent-platform-sample` (Polyglot Python / TypeScript / SQL Platform)
 ![AI Agent Platform Animated Architecture Mind Map](./examples/ai-agent-platform-sample/visuals/architecture_mindmap.gif)
 
+### 6. Excalidraw-Style Animated UML Sequence & Activation Diagram (`.excalidraw` + `.gif` + `.mp4`)
+![Animated UML Sequence & Activation Diagram](./examples/uml-showcase/sequence-activation/uml_sequence.gif)
+
+### 7. Excalidraw-Style Animated UML Activity Diagram (`.excalidraw` + `.gif` + `.mp4`)
+![Animated UML Activity Diagram](./examples/uml-showcase/activity-workflow/uml_activity.gif)
+
 ---
 
 ## Installation

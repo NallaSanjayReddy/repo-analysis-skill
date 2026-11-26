@@ -54,3 +54,20 @@ Always return clickable `file:///` links to:
 - [references/indexing-standard.md](./references/indexing-standard.md) — Structure and cross-linking contract for the 5-file Markdown index.
 - [references/mindmap-visual-spec.md](./references/mindmap-visual-spec.md) — Signal-Paper radial mind map geometry, cubic Bézier curves, and GIF/MP4 animation pipeline.
 - [references/skill-composition-guide.md](./references/skill-composition-guide.md) — How to chain this skill with `code-review`, `security-audit`, `drawio-skill`, and `manim-composer`.
+---
+
+## Excalidraw-Style UML & Animated Activation Diagrams (`scripts/render_uml_excalidraw.py`)
+
+When the user asks for **UML Sequence & Activation Diagrams** (lifelines, growing activation bars, User Stickman, Guardrail Shield, Database Cylinder, sync/return arrows) or **UML Activity Diagrams** (decision diamonds, guard conditions, animated execution token) in an **Excalidraw hand-drawn style**, run:
+
+```powershell
+python "skills/repo-architecture-mindmap/scripts/render_uml_excalidraw.py" `
+  --spec "<path-to-uml-spec.json>" `
+  --output "<output-directory>"
+```
+
+Outputs generated automatically:
+- **`uml_<type>.excalidraw`** — Native editable Excalidraw JSON (drag-and-drop into `excalidraw.com` or VS Code Excalidraw).
+- **`uml_<type>.png`** — High-resolution `1920 × 1080` static hand-drawn UML diagram.
+- **`uml_<type>.gif`** — Looping `1280 × 720` animated activation/flow GIF.
+- **`uml_<type>.mp4`** — Full HD `1920 × 1080` 24fps H.264 video (`yuv420p`).
