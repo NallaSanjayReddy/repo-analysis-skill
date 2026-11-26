@@ -356,8 +356,281 @@ def render_activity_frame(spec, active_step=None, edge_progress=1.0):
     return img
 
 
+
 # ==============================================================================
-# 3. NATIVE EDITABLE .EXCALIDRAW JSON EXPORTER
+# 3. UML CLASS DIAGRAM (3-COMPARTMENT BOXES + INHERITANCE / COMPOSITION)
+# ==============================================================================
+def render_class_frame(spec, active_step=None, progress=1.0):
+    W, H = 1920, 1080
+    img = Image.new("RGB", (W, H), BG_SKETCH)
+    draw = ImageDraw.Draw(img)
+
+    f_title = load_font(["segoeuib.ttf", "arialbd.ttf"], 32)
+    f_sub   = load_font(["consolab.ttf", "courbd.ttf"], 14)
+    f_cname = load_font(["segoeuib.ttf", "arialbd.ttf"], 19)
+    f_ster  = load_font(["consolab.ttf", "courbd.ttf"], 13)
+    f_mem   = load_font(["consola.ttf", "cour.ttf"], 14)
+    f_rel   = load_font(["consolab.ttf", "courbd.ttf"], 13)
+
+    for x in range(24, W, 28):
+        for y in range(24, H, 28):
+            draw.point((x, y), fill=DOT_GRID)
+
+    rough_rect(draw, [48, 24, W - 48, 102], fill=WHITE, outline=INK, width=3, seed="chdr")
+    draw.rectangle([48, 24, 62, 102], fill=EX_GREEN)
+    draw.text((80, 34), f"UML CLASS DIAGRAM  |  {spec['title']}", font=f_title, fill=INK)
+    draw.text((80, 74), f"EXCALIDRAW SKETCH ENGINE  |  {spec.get('subtitle', '')}", font=f_sub, fill=EX_GREEN)
+
+    classes = {c["id"]: c for c in spec["classes"]}
+    rels = spec["relations"]
+
+    # Draw Relations
+    for idx, r in enumerate(rels):
+        c0 = classes[r["from"]]
+        c1 = classes[r["to"]]
+        p0, p1 = (c0["x"], c0["y"]), (c1["x"], c1["y"])
+        ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+        sp0 = (p0[0] + math.cos(ang) * 165, p0[1] + math.sin(ang) * 95)
+        sp1 = (p1[0] - math.cos(ang) * 165, p1[1] - math.sin(ang) * 95)
+
+        if active_step is not None and idx > active_step:
+            rough_line(draw, sp0, sp1, color=(205, 210, 218), width=2, dashed=True, seed=f"cr_{idx}")
+            continue
+
+        is_curr = (active_step is not None and idx == active_step)
+        cur_p = progress if is_curr else 1.0
+        rcol = EX_ORANGE if is_curr else EX_BLUE
+        kind = r.get("kind", "association")
+        tip = rough_arrow(draw, sp0, sp1, color=rcol, width=4 if is_curr else 3, dashed=(kind == "dependency"), progress=cur_p, seed=f"cr_{idx}")
+
+        # Draw UML inheritance hollow triangle or composition diamond
+        if cur_p > 0.85:
+            if kind == "inheritance":
+                hlen = 18
+                a1 = (sp1[0] + hlen * math.cos(ang + 2.6), sp1[1] + hlen * math.sin(ang + 2.6))
+                a2 = (sp1[0] + hlen * math.cos(ang - 2.6), sp1[1] + hlen * math.sin(ang - 2.6))
+                draw.polygon([sp1, a1, a2], fill=WHITE, outline=rcol)
+            elif kind == "composition":
+                d = 12
+                pts = [
+                    sp0,
+                    (sp0[0] + d * math.cos(ang + 0.5), sp0[1] + d * math.sin(ang + 0.5)),
+                    (sp0[0] + 2 * d * math.cos(ang), sp0[1] + 2 * d * math.sin(ang)),
+                    (sp0[0] + d * math.cos(ang - 0.5), sp0[1] + d * math.sin(ang - 0.5)),
+                ]
+                draw.polygon(pts, fill=rcol, outline=INK)
+
+        if r.get("label"):
+            mx, my = (sp0[0] + sp1[0]) / 2, (sp0[1] + sp1[1]) / 2
+            lw = int(draw.textlength(r["label"], font=f_rel)) + 14
+            draw.rectangle([mx - lw / 2, my - 13, mx + lw / 2, my + 11], fill=WHITE, outline=rcol, width=1)
+            draw.text((mx - lw / 2 + 7, my - 9), r["label"], font=f_rel, fill=rcol)
+
+    # Draw 3-Compartment UML Class Boxes
+    hot_ids = set()
+    if active_step is not None and active_step < len(rels):
+        hot_ids.add(rels[active_step]["from"])
+        if progress >= 0.8:
+            hot_ids.add(rels[active_step]["to"])
+
+    for c in spec["classes"]:
+        cx, cy = c["x"], c["y"]
+        w = c.get("w", 320)
+        attrs = c.get("attributes", [])
+        meths = c.get("methods", [])
+        h_hdr = 56 if c.get("stereotype") else 40
+        h_att = max(28, len(attrs) * 22 + 12)
+        h_met = max(28, len(meths) * 22 + 12)
+        tot_h = h_hdr + h_att + h_met
+        x0, y0 = cx - w // 2, cy - tot_h // 2
+        x1, y1 = x0 + w, y0 + tot_h
+
+        hot = c["id"] in hot_ids
+        out_col = EX_ORANGE if hot else EX_GREEN
+        bg_hdr = EX_ORG_BG if hot else EX_GRN_BG
+
+        rough_rect(draw, [x0, y0, x1, y1], fill=WHITE, outline=out_col, width=4 if hot else 3, seed=c["id"], radius=6)
+        draw.rectangle([x0 + 2, y0 + 2, x1 - 2, y0 + h_hdr], fill=bg_hdr)
+        rough_line(draw, (x0, y0 + h_hdr), (x1, y0 + h_hdr), out_col, 2, 1.0, f"{c['id']}_h1")
+        rough_line(draw, (x0, y0 + h_hdr + h_att), (x1, y0 + h_hdr + h_att), out_col, 2, 1.0, f"{c['id']}_h2")
+
+        if c.get("stereotype"):
+            sw = draw.textlength(c["stereotype"], font=f_ster)
+            draw.text((cx - sw / 2, y0 + 7), c["stereotype"], font=f_ster, fill=out_col)
+            nw = draw.textlength(c["name"], font=f_cname)
+            draw.text((cx - nw / 2, y0 + 26), c["name"], font=f_cname, fill=INK)
+        else:
+            nw = draw.textlength(c["name"], font=f_cname)
+            draw.text((cx - nw / 2, y0 + 10), c["name"], font=f_cname, fill=INK)
+
+        ay = y0 + h_hdr + 6
+        for a in attrs:
+            draw.text((x0 + 14, ay), a, font=f_mem, fill=INK)
+            ay += 22
+        my = y0 + h_hdr + h_att + 6
+        for m in meths:
+            draw.text((x0 + 14, my), m, font=f_mem, fill=EX_BLUE)
+            my += 22
+
+    draw.text((48, H - 34), "EXCALIDRAW-STYLE UML CLASS ENGINE  |  EXPORTS .EXCALIDRAW + .PNG + .GIF + .MP4", font=f_rel, fill=MUTED)
+    return img
+
+
+# ==============================================================================
+# 4. UML STATE TRANSITION DIAGRAM (FINITE STATE MACHINE)
+# ==============================================================================
+def render_state_frame(spec, active_step=None, progress=1.0):
+    W, H = 1920, 1080
+    img = Image.new("RGB", (W, H), BG_SKETCH)
+    draw = ImageDraw.Draw(img)
+
+    f_title = load_font(["segoeuib.ttf", "arialbd.ttf"], 32)
+    f_sub   = load_font(["consolab.ttf", "courbd.ttf"], 14)
+    f_sname = load_font(["segoeuib.ttf", "arialbd.ttf"], 20)
+    f_sact  = load_font(["consola.ttf", "cour.ttf"], 13)
+    f_tr    = load_font(["consolab.ttf", "courbd.ttf"], 14)
+
+    for x in range(24, W, 28):
+        for y in range(24, H, 28):
+            draw.point((x, y), fill=DOT_GRID)
+
+    rough_rect(draw, [48, 24, W - 48, 102], fill=WHITE, outline=INK, width=3, seed="shdr")
+    draw.rectangle([48, 24, 62, 102], fill=EX_BLUE)
+    draw.text((80, 34), f"UML STATE TRANSITION DIAGRAM  |  {spec['title']}", font=f_title, fill=INK)
+    draw.text((80, 74), f"EXCALIDRAW SKETCH ENGINE  |  {spec.get('subtitle', '')}", font=f_sub, fill=EX_BLUE)
+
+    states = {s["id"]: s for s in spec["states"]}
+    trans = spec["transitions"]
+
+    for idx, tr in enumerate(trans):
+        s0, s1 = states[tr["from"]], states[tr["to"]]
+        p0, p1 = (s0["x"], s0["y"]), (s1["x"], s1["y"])
+        ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+        rx0 = 26 if s0.get("kind") in ("initial", "final") else 128
+        ry0 = 26 if s0.get("kind") in ("initial", "final") else 56
+        rx1 = 28 if s1.get("kind") in ("initial", "final") else 130
+        ry1 = 28 if s1.get("kind") in ("initial", "final") else 58
+        sp0 = (p0[0] + math.cos(ang) * rx0, p0[1] + math.sin(ang) * ry0)
+        sp1 = (p1[0] - math.cos(ang) * rx1, p1[1] - math.sin(ang) * ry1)
+
+        if active_step is not None and idx > active_step:
+            rough_line(draw, sp0, sp1, color=(205, 210, 218), width=2, dashed=True, seed=f"st_{idx}")
+            continue
+
+        is_curr = (active_step is not None and idx == active_step)
+        cur_p = progress if is_curr else 1.0
+        tcol = EX_ORANGE if is_curr else EX_PURPLE
+        tip = rough_arrow(draw, sp0, sp1, color=tcol, width=4 if is_curr else 3, progress=cur_p, seed=f"st_{idx}")
+        if is_curr and cur_p < 0.98:
+            draw.ellipse([tip[0] - 10, tip[1] - 10, tip[0] + 10, tip[1] + 10], fill=EX_ORANGE, outline=INK, width=2)
+        if tr.get("label"):
+            mx, my = (sp0[0] + sp1[0]) / 2, (sp0[1] + sp1[1]) / 2 - 14
+            lw = int(draw.textlength(tr["label"], font=f_tr)) + 16
+            draw.rectangle([mx - lw / 2, my - 12, mx + lw / 2, my + 12], fill=EX_ORG_BG if is_curr else WHITE, outline=tcol, width=1)
+            draw.text((mx - lw / 2 + 8, my - 9), tr["label"], font=f_tr, fill=INK)
+
+    active_state = trans[active_step]["to"] if (active_step is not None and active_step < len(trans) and progress >= 0.85) else (trans[active_step]["from"] if active_step is not None and active_step < len(trans) else None)
+    for s in spec["states"]:
+        sx, sy = s["x"], s["y"]
+        kind = s.get("kind", "state")
+        hot = (active_state == s["id"])
+        if kind == "initial":
+            draw.ellipse([sx - 22, sy - 22, sx + 22, sy + 22], fill=EX_ORANGE if hot else INK)
+        elif kind == "final":
+            draw.ellipse([sx - 26, sy - 26, sx + 26, sy + 26], fill=WHITE, outline=EX_GREEN if hot else INK, width=4)
+            draw.ellipse([sx - 15, sy - 15, sx + 15, sy + 15], fill=EX_GREEN if hot else INK)
+        else:
+            rough_rect(draw, [sx - 125, sy - 54, sx + 125, sy + 54], fill=EX_ORG_BG if hot else EX_PUR_BG, outline=EX_ORANGE if hot else EX_PURPLE, width=4 if hot else 3, seed=s["id"], radius=22)
+            tw = draw.textlength(s["label"], font=f_sname)
+            draw.text((sx - tw / 2, sy - 42), s["label"], font=f_sname, fill=INK)
+            rough_line(draw, (sx - 120, sy - 12), (sx + 120, sy - 12), EX_ORANGE if hot else EX_PURPLE, 2, 0.8, f"{s['id']}_d")
+            ay = sy - 2
+            for act in s.get("actions", [])[:2]:
+                draw.text((sx - 110, ay), act, font=f_sact, fill=MUTED)
+                ay += 22
+
+    draw.text((48, H - 34), "EXCALIDRAW-STYLE UML STATE MACHINE ENGINE  |  EXPORTS .EXCALIDRAW + .PNG + .GIF + .MP4", font=f_tr, fill=MUTED)
+    return img
+
+
+# ==============================================================================
+# 5. ENTITY-RELATIONSHIP DIAGRAM (ERD DATABASE SCHEMA)
+# ==============================================================================
+def render_erd_frame(spec, active_step=None, progress=1.0):
+    W, H = 1920, 1080
+    img = Image.new("RGB", (W, H), BG_SKETCH)
+    draw = ImageDraw.Draw(img)
+
+    f_title = load_font(["segoeuib.ttf", "arialbd.ttf"], 32)
+    f_sub   = load_font(["consolab.ttf", "courbd.ttf"], 14)
+    f_tname = load_font(["consolab.ttf", "courbd.ttf"], 18)
+    f_col   = load_font(["consola.ttf", "cour.ttf"], 14)
+    f_card  = load_font(["consolab.ttf", "courbd.ttf"], 14)
+
+    for x in range(24, W, 28):
+        for y in range(24, H, 28):
+            draw.point((x, y), fill=DOT_GRID)
+
+    rough_rect(draw, [48, 24, W - 48, 102], fill=WHITE, outline=INK, width=3, seed="ehdr")
+    draw.rectangle([48, 24, 62, 102], fill=EX_BLUE)
+    draw.text((80, 34), f"ENTITY-RELATIONSHIP DIAGRAM (ERD)  |  {spec['title']}", font=f_title, fill=INK)
+    draw.text((80, 74), f"EXCALIDRAW SKETCH ENGINE  |  {spec.get('subtitle', '')}", font=f_sub, fill=EX_BLUE)
+
+    entities = {e["id"]: e for e in spec["entities"]}
+    rels = spec["relations"]
+
+    for idx, r in enumerate(rels):
+        e0, e1 = entities[r["from"]], entities[r["to"]]
+        p0, p1 = (e0["x"], e0["y"]), (e1["x"], e1["y"])
+        ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+        sp0 = (p0[0] + math.cos(ang) * 168, p0[1] + math.sin(ang) * 90)
+        sp1 = (p1[0] - math.cos(ang) * 168, p1[1] - math.sin(ang) * 90)
+
+        if active_step is not None and idx > active_step:
+            rough_line(draw, sp0, sp1, color=(205, 210, 218), width=2, dashed=True, seed=f"er_{idx}")
+            continue
+
+        is_curr = (active_step is not None and idx == active_step)
+        cur_p = progress if is_curr else 1.0
+        ecol = EX_ORANGE if is_curr else EX_BLUE
+        rough_arrow(draw, sp0, sp1, color=ecol, width=4 if is_curr else 3, progress=cur_p, seed=f"er_{idx}")
+        mx, my = (sp0[0] + sp1[0]) / 2, (sp0[1] + sp1[1]) / 2
+        lbl = f"{r.get('cardinality', '1:N')} {r.get('label', '')}".strip()
+        lw = int(draw.textlength(lbl, font=f_card)) + 16
+        draw.rectangle([mx - lw / 2, my - 13, mx + lw / 2, my + 12], fill=EX_ORG_BG if is_curr else WHITE, outline=ecol, width=1)
+        draw.text((mx - lw / 2 + 8, my - 9), lbl, font=f_card, fill=ecol)
+
+    hot_ids = set()
+    if active_step is not None and active_step < len(rels):
+        hot_ids.add(rels[active_step]["from"])
+        if progress >= 0.8:
+            hot_ids.add(rels[active_step]["to"])
+
+    for e in spec["entities"]:
+        ex, ey = e["x"], e["y"]
+        w = 330
+        cols = e.get("columns", [])
+        tot_h = 44 + len(cols) * 24 + 12
+        x0, y0 = ex - w // 2, ey - tot_h // 2
+        x1, y1 = x0 + w, y0 + tot_h
+        hot = e["id"] in hot_ids
+        out_c = EX_ORANGE if hot else EX_BLUE
+        rough_rect(draw, [x0, y0, x1, y1], fill=WHITE, outline=out_c, width=4 if hot else 3, seed=e["id"], radius=8)
+        draw.rectangle([x0 + 2, y0 + 2, x1 - 2, y0 + 42], fill=EX_ORG_BG if hot else EX_BLUE_BG)
+        rough_line(draw, (x0, y0 + 42), (x1, y0 + 42), out_c, 2, 0.9, f"{e['id']}_h")
+        draw.text((x0 + 14, y0 + 11), e["name"], font=f_tname, fill=INK)
+        cy_col = y0 + 50
+        for col in cols:
+            c_txt = col
+            c_fg = EX_ORANGE if col.startswith("PK") else (EX_PURPLE if col.startswith("FK") else INK)
+            draw.text((x0 + 14, cy_col), c_txt, font=f_col, fill=c_fg)
+            cy_col += 24
+
+    draw.text((48, H - 34), "EXCALIDRAW-STYLE ERD SCHEMA ENGINE  |  EXPORTS .EXCALIDRAW + .PNG + .GIF + .MP4", font=f_card, fill=MUTED)
+    return img
+
+# ==============================================================================
+# 6. NATIVE EDITABLE .EXCALIDRAW JSON EXPORTER
 # ==============================================================================
 def export_excalidraw_json(spec, out_path: Path):
     elements = []
@@ -398,13 +671,34 @@ def export_excalidraw_json(spec, out_path: Path):
         for idx, m in enumerate(spec["messages"]):
             ym = 170 + idx * 70
             add_arrow(actor_x[m["from"]], ym, actor_x[m["to"]], ym, stroke="#2f9e44" if m.get("type") == "return" else "#e8590c", dashed=(m.get("type") == "return"))
-    else:
+    elif spec["diagram_type"] == "activity":
         nodes = {n["id"]: n for n in spec["nodes"]}
         for n in spec["nodes"]:
             add_rect(n["x"] * 0.65 - 90, n["y"] * 0.65 - 30, 180, 60, n["label"])
         for e in spec["edges"]:
             n0, n1 = nodes[e["from"]], nodes[e["to"]]
             add_arrow(n0["x"] * 0.65, n0["y"] * 0.65, n1["x"] * 0.65, n1["y"] * 0.65)
+    elif spec["diagram_type"] == "class":
+        cls = {c["id"]: c for c in spec["classes"]}
+        for c in spec["classes"]:
+            add_rect(c["x"] * 0.65 - 100, c["y"] * 0.65 - 45, 200, 90, c["name"], stroke="#2f9e44", bg="#ebfbee")
+        for r in spec["relations"]:
+            c0, c1 = cls[r["from"]], cls[r["to"]]
+            add_arrow(c0["x"] * 0.65, c0["y"] * 0.65, c1["x"] * 0.65, c1["y"] * 0.65)
+    elif spec["diagram_type"] == "state":
+        sts = {s["id"]: s for s in spec["states"]}
+        for s in spec["states"]:
+            add_rect(s["x"] * 0.65 - 85, s["y"] * 0.65 - 35, 170, 70, s["label"], stroke="#6741d9", bg="#f3f0ff")
+        for t in spec["transitions"]:
+            s0, s1 = sts[t["from"]], sts[t["to"]]
+            add_arrow(s0["x"] * 0.65, s0["y"] * 0.65, s1["x"] * 0.65, s1["y"] * 0.65)
+    elif spec["diagram_type"] == "erd":
+        ents = {e["id"]: e for e in spec["entities"]}
+        for e in spec["entities"]:
+            add_rect(e["x"] * 0.65 - 105, e["y"] * 0.65 - 45, 210, 90, e["name"], stroke="#1971c2", bg="#e7f5ff")
+        for r in spec["relations"]:
+            e0, e1 = ents[r["from"]], ents[r["to"]]
+            add_arrow(e0["x"] * 0.65, e0["y"] * 0.65, e1["x"] * 0.65, e1["y"] * 0.65)
 
     doc = {
         "type": "excalidraw",
@@ -428,8 +722,17 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     dtype = spec["diagram_type"]
-    render_fn = render_sequence_frame if dtype == "sequence" else render_activity_frame
-    n_steps = len(spec["messages"]) if dtype == "sequence" else len(spec["edges"])
+    dispatch = {
+        "sequence": (render_sequence_frame, lambda s: len(s["messages"])),
+        "activity": (render_activity_frame, lambda s: len(s["edges"])),
+        "class":    (render_class_frame,    lambda s: len(s["relations"])),
+        "state":    (render_state_frame,    lambda s: len(s["transitions"])),
+        "erd":      (render_erd_frame,      lambda s: len(s["relations"])),
+    }
+    if dtype not in dispatch:
+        raise ValueError(f"Unsupported diagram_type: {dtype}. Choose from: {list(dispatch.keys())}")
+    render_fn, step_fn = dispatch[dtype]
+    n_steps = step_fn(spec)
 
     # 1. Editable .excalidraw JSON
     ex_path = out_dir / f"uml_{dtype}.excalidraw"

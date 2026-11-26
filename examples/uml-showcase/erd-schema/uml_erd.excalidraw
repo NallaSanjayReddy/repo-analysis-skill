@@ -1,0 +1,233 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "repo-architecture-mindmap-skill",
+  "elements": [
+    {
+      "id": "el_1",
+      "type": "rectangle",
+      "x": 116.0,
+      "y": 189.0,
+      "width": 210,
+      "height": 90,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "boundElements": [
+        {
+          "id": "el_2",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "el_2",
+      "type": "text",
+      "x": 128.0,
+      "y": 224.0,
+      "width": 186,
+      "height": 24,
+      "text": "tenants",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "el_1",
+      "strokeColor": "#1e1e24"
+    },
+    {
+      "id": "el_3",
+      "type": "rectangle",
+      "x": 519.0,
+      "y": 189.0,
+      "width": 210,
+      "height": 90,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "boundElements": [
+        {
+          "id": "el_4",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "el_4",
+      "type": "text",
+      "x": 531.0,
+      "y": 224.0,
+      "width": 186,
+      "height": 24,
+      "text": "repositories",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "el_3",
+      "strokeColor": "#1e1e24"
+    },
+    {
+      "id": "el_5",
+      "type": "rectangle",
+      "x": 922.0,
+      "y": 189.0,
+      "width": 210,
+      "height": 90,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "boundElements": [
+        {
+          "id": "el_6",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "el_6",
+      "type": "text",
+      "x": 934.0,
+      "y": 224.0,
+      "width": 186,
+      "height": 24,
+      "text": "document_chunks",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "el_5",
+      "strokeColor": "#1e1e24"
+    },
+    {
+      "id": "el_7",
+      "type": "rectangle",
+      "x": 519.0,
+      "y": 475.0,
+      "width": 210,
+      "height": 90,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "boundElements": [
+        {
+          "id": "el_8",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "el_8",
+      "type": "text",
+      "x": 531.0,
+      "y": 510.0,
+      "width": 186,
+      "height": 24,
+      "text": "review_runs",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "el_7",
+      "strokeColor": "#1e1e24"
+    },
+    {
+      "id": "el_9",
+      "type": "arrow",
+      "x": 221.0,
+      "y": 234.0,
+      "width": 403.0,
+      "height": 0.0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          403.0,
+          0.0
+        ]
+      ],
+      "strokeColor": "#e8590c",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "el_10",
+      "type": "arrow",
+      "x": 624.0,
+      "y": 234.0,
+      "width": 403.0,
+      "height": 0.0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          403.0,
+          0.0
+        ]
+      ],
+      "strokeColor": "#e8590c",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "el_11",
+      "type": "arrow",
+      "x": 624.0,
+      "y": 234.0,
+      "width": 0.0,
+      "height": 286.0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          286.0
+        ]
+      ],
+      "strokeColor": "#e8590c",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "endArrowhead": "arrow"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#fcfaf5",
+    "gridSize": 20
+  },
+  "files": {}
+}

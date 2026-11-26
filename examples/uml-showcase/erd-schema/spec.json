@@ -1,0 +1,16 @@
+{
+  "diagram_type": "erd",
+  "title": "PGVECTOR AGENTIC KNOWLEDGE BASE SCHEMA",
+  "subtitle": "PostgreSQL + pgvector (halfvec HNSW) Multi-Tenant Relational & Vector Schema",
+  "entities": [
+    {"id": "tenants", "name": "tenants", "x": 340, "y": 360, "columns": ["PK id: UUID", "name: VARCHAR(120)", "plan_tier: TEXT", "created_at: TIMESTAMPTZ"]},
+    {"id": "repos",   "name": "repositories", "x": 960, "y": 360, "columns": ["PK id: UUID", "FK tenant_id: UUID", "git_url: TEXT", "primary_lang: TEXT", "total_loc: INT"]},
+    {"id": "chunks",  "name": "document_chunks", "x": 1580, "y": 360, "columns": ["PK id: BIGSERIAL", "FK repo_id: UUID", "content: TEXT", "fts: TSVECTOR (GIN)", "embedding: HALFVEC(1536)"]},
+    {"id": "runs",    "name": "review_runs", "x": 960, "y": 800, "columns": ["PK id: UUID", "FK repo_id: UUID", "status: ENUM", "mindmap_mp4_uri: TEXT", "findings_json: JSONB"]}
+  ],
+  "relations": [
+    {"from": "tenants", "to": "repos",  "cardinality": "1:N", "label": "owns"},
+    {"from": "repos",   "to": "chunks", "cardinality": "1:N", "label": "indexed_into"},
+    {"from": "repos",   "to": "runs",   "cardinality": "1:N", "label": "audited_by"}
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "repo-architecture-mindmap-skill",
+  "elements": [
+    {
+      "id": "el_1",
+      "type": "rectangle",
+      "x": 524.0,
+      "y": 104.5,
+      "width": 200,
+      "height": 90,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "boundElements": [
+        {
+          "id": "el_2",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "el_2",
+      "type": "text",
+      "x": 536.0,
+      "y": 139.5,
+      "width": 176,
+      "height": 24,
+      "text": "BaseSkill",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "el_1",
+      "strokeColor": "#1e1e24"
+    },
+    {
+      "id": "el_3",
+      "type": "rectangle",
+      "x": 173.0,
+      "y": 332.0,
+      "width": 200,
+      "height": 90,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "boundElements": [
+        {
+          "id": "el_4",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "el_4",
+      "type": "text",
+      "x": 185.0,
+      "y": 367.0,
+      "width": 176,
+      "height": 24,
+      "text": "RepoMindMapSkill",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "el_3",
+      "strokeColor": "#1e1e24"
+    },
+    {
+      "id": "el_5",
+      "type": "rectangle",
+      "x": 524.0,
+      "y": 332.0,
+      "width": 200,
+      "height": 90,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "boundElements": [
+        {
+          "id": "el_6",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "el_6",
+      "type": "text",
+      "x": 536.0,
+      "y": 367.0,
+      "width": 176,
+      "height": 24,
+      "text": "ExcalidrawUMLSkill",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "el_5",
+      "strokeColor": "#1e1e24"
+    },
+    {
+      "id": "el_7",
+      "type": "rectangle",
+      "x": 875.0,
+      "y": 332.0,
+      "width": 200,
+      "height": 90,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "boundElements": [
+        {
+          "id": "el_8",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "el_8",
+      "type": "text",
+      "x": 887.0,
+      "y": 367.0,
+      "width": 176,
+      "height": 24,
+      "text": "GuardrailHook",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "el_7",
+      "strokeColor": "#1e1e24"
+    },
+    {
+      "id": "el_9",
+      "type": "rectangle",
+      "x": 348.5,
+      "y": 540.0,
+      "width": 200,
+      "height": 90,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "boundElements": [
+        {
+          "id": "el_10",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "el_10",
+      "type": "text",
+      "x": 360.5,
+      "y": 575.0,
+      "width": 176,
+      "height": 24,
+      "text": "FFmpegVideoEncoder",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "el_9",
+      "strokeColor": "#1e1e24"
+    },
+    {
+      "id": "el_11",
+      "type": "arrow",
+      "x": 273.0,
+      "y": 377.0,
+      "width": 351.0,
+      "height": 227.5,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          351.0,
+          -227.5
+        ]
+      ],
+      "strokeColor": "#e8590c",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "el_12",
+      "type": "arrow",
+      "x": 624.0,
+      "y": 377.0,
+      "width": 0.0,
+      "height": 227.5,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0,
+          -227.5
+        ]
+      ],
+      "strokeColor": "#e8590c",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "el_13",
+      "type": "arrow",
+      "x": 273.0,
+      "y": 377.0,
+      "width": 175.5,
+      "height": 208.0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          175.5,
+          208.0
+        ]
+      ],
+      "strokeColor": "#e8590c",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "el_14",
+      "type": "arrow",
+      "x": 624.0,
+      "y": 377.0,
+      "width": 175.5,
+      "height": 208.0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -175.5,
+          208.0
+        ]
+      ],
+      "strokeColor": "#e8590c",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "el_15",
+      "type": "arrow",
+      "x": 975.0,
+      "y": 377.0,
+      "width": 351.0,
+      "height": 227.5,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -351.0,
+          -227.5
+        ]
+      ],
+      "strokeColor": "#e8590c",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "endArrowhead": "arrow"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#fcfaf5",
+    "gridSize": 20
+  },
+  "files": {}
+}

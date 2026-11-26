@@ -49,18 +49,25 @@ class TestRepoArchitectureMindmap(unittest.TestCase):
             self.assertGreater(ir["total_loc"], 0)
 
 
-    def test_renders_excalidraw_uml_sequence_and_activity(self):
+    def test_renders_all_five_excalidraw_uml_types(self):
         uml_script = REPO_ROOT / "skills" / "repo-architecture-mindmap" / "scripts" / "render_uml_excalidraw.py"
-        seq_spec = REPO_ROOT / "examples" / "uml-showcase" / "sequence-activation" / "spec.json"
+        cases = [
+            ("sequence", REPO_ROOT / "examples" / "uml-showcase" / "sequence-activation" / "spec.json"),
+            ("activity", REPO_ROOT / "examples" / "uml-showcase" / "activity-workflow" / "spec.json"),
+            ("class",    REPO_ROOT / "examples" / "uml-showcase" / "class-diagram" / "spec.json"),
+            ("state",    REPO_ROOT / "examples" / "uml-showcase" / "state-transition" / "spec.json"),
+            ("erd",      REPO_ROOT / "examples" / "uml-showcase" / "erd-schema" / "spec.json"),
+        ]
         with tempfile.TemporaryDirectory() as tmp:
-            out_dir = Path(tmp) / "uml_out"
-            subprocess.run(
-                [sys.executable, str(uml_script), "--spec", str(seq_spec), "--output", str(out_dir)],
-                capture_output=True, text=True, check=True
-            )
-            for fname in ["uml_sequence.excalidraw", "uml_sequence.png", "uml_sequence.gif", "uml_sequence.mp4"]:
-                p = out_dir / fname
-                self.assertTrue(p.exists() and p.stat().st_size > 1000, f"Missing UML artifact {fname}")
+            for dtype, spec_path in cases:
+                out_dir = Path(tmp) / dtype
+                subprocess.run(
+                    [sys.executable, str(uml_script), "--spec", str(spec_path), "--output", str(out_dir)],
+                    capture_output=True, text=True, check=True
+                )
+                for ext in (".excalidraw", ".png", ".gif", ".mp4"):
+                    p = out_dir / f"uml_{dtype}{ext}"
+                    self.assertTrue(p.exists() and p.stat().st_size > 1000, f"Missing {p.name}")
 
 if __name__ == "__main__":
     unittest.main()

@@ -37,6 +37,15 @@ An open-source agentic skill & multi-harness plugin that reviews **any GitHub re
 ### 7. Excalidraw-Style Animated UML Activity Diagram (`.excalidraw` + `.gif` + `.mp4`)
 ![Animated UML Activity Diagram](./examples/uml-showcase/activity-workflow/uml_activity.gif)
 
+### 8. Excalidraw-Style Animated UML Class Diagram (`.excalidraw` + `.gif` + `.mp4`)
+![Animated UML Class Diagram](./examples/uml-showcase/class-diagram/uml_class.gif)
+
+### 9. Excalidraw-Style Animated UML State Transition Diagram / FSM (`.excalidraw` + `.gif` + `.mp4`)
+![Animated UML State Transition Diagram](./examples/uml-showcase/state-transition/uml_state.gif)
+
+### 10. Excalidraw-Style Animated Entity-Relationship Diagram / ERD (`.excalidraw` + `.gif` + `.mp4`)
+![Animated ERD Database Schema Diagram](./examples/uml-showcase/erd-schema/uml_erd.gif)
+
 ---
 
 ## Installation

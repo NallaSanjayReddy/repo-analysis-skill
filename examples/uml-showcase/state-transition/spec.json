@@ -1,0 +1,21 @@
+{
+  "diagram_type": "state",
+  "title": "AGENT TASK EXECUTION LIFECYCLE (FSM)",
+  "subtitle": "Initial -> Planning -> Executing -> Verifying -> Completed / Blocked State Transitions",
+  "states": [
+    {"id": "init",  "label": "Start",     "kind": "initial", "x": 160,  "y": 540},
+    {"id": "plan",  "label": "Planning",  "kind": "state",   "x": 470,  "y": 540, "actions": ["entry / brainstorm_spec()", "do / write_plan_artifact()"]},
+    {"id": "exec",  "label": "Executing", "kind": "state",   "x": 920,  "y": 540, "actions": ["entry / create_worktree()", "do / red_green_tdd()"]},
+    {"id": "verif", "label": "Verifying", "kind": "state",   "x": 1370, "y": 540, "actions": ["entry / run_test_suite()", "do / security_audit()"]},
+    {"id": "retry", "label": "Debugging", "kind": "state",   "x": 1145, "y": 240, "actions": ["entry / root_cause_trace()", "do / patch_and_retest()"]},
+    {"id": "done",  "label": "End",       "kind": "final",   "x": 1750, "y": 540}
+  ],
+  "transitions": [
+    {"from": "init",  "to": "plan",  "label": "user_prompt"},
+    {"from": "plan",  "to": "exec",  "label": "plan_approved [valid]"},
+    {"from": "exec",  "to": "verif", "label": "code_complete"},
+    {"from": "verif", "to": "retry", "label": "test_failed [retries < 3]"},
+    {"from": "retry", "to": "verif", "label": "fix_applied"},
+    {"from": "verif", "to": "done",  "label": "all_green / merge_pr()"}
+  ]
+}

@@ -71,3 +71,13 @@ Outputs generated automatically:
 - **`uml_<type>.png`** — High-resolution `1920 × 1080` static hand-drawn UML diagram.
 - **`uml_<type>.gif`** — Looping `1280 × 720` animated activation/flow GIF.
 - **`uml_<type>.mp4`** — Full HD `1920 × 1080` 24fps H.264 video (`yuv420p`).
+### Supported Diagram Structures (Pick Based on User Requirement)
+
+| User Requirement | Script & `diagram_type` | Key Visual Symbols & Animation |
+| :--- | :--- | :--- |
+| **Repo Architecture Mind Map + 5-File MD Index** | `scripts/analyze_repo_and_render.py --repo <url>` | Central repo hub, 6 cubic-Bézier branches, leaf component pills (`.png`, `.gif`, `.mp4`, 5 `.md` files) |
+| **UML Sequence & Activation Diagram** | `scripts/render_uml_excalidraw.py` (`"sequence"`) | User Stickman, Service Boxes, Guardrail Shield, DB Cylinder, dashed lifelines, **growing activation bars**, sync/return arrows (`.excalidraw`, `.png`, `.gif`, `.mp4`) |
+| **UML Activity / CI-Workflow Diagram** | `scripts/render_uml_excalidraw.py` (`"activity"`) | Start `●`, Action States, Decision Diamonds (`<>`), `[guard]` labels, animated execution token, End `◉` |
+| **UML Class Diagram** | `scripts/render_uml_excalidraw.py` (`"class"`) | 3-compartment Class boxes (`<<stereotype>>` / attributes / methods), Inheritance (`──▷`), Composition (`◆──`), Dependency (`╌╌▶`) |
+| **UML State Transition Diagram (FSM)** | `scripts/render_uml_excalidraw.py` (`"state"`) | Initial `●`, Rounded State boxes (`entry / do / exit`), transition arrows (`event [guard] / action`), Final `◉` |
+| **Entity-Relationship Diagram (ERD)** | `scripts/render_uml_excalidraw.py` (`"erd"`) | Database Table cards (`PK` / `FK` column badges & types) + cardinality edges (`1:N`, `1:1`, `N:M`) |

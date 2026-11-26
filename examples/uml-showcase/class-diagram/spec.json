@@ -1,0 +1,19 @@
+{
+  "diagram_type": "class",
+  "title": "AGENTIC SKILL PLUGIN ARCHITECTURE",
+  "subtitle": "3-Compartment UML Classes with Inheritance (Hollow Arrow) & Composition (Filled Diamond)",
+  "classes": [
+    {"id": "base", "name": "BaseSkill", "stereotype": "<<abstract>>", "x": 960, "y": 230, "attributes": ["- name: str", "- description: str"], "methods": ["+ load_frontmatter()", "+ execute(ctx)*"]},
+    {"id": "mindmap", "name": "RepoMindMapSkill", "stereotype": "<<skill>>", "x": 420, "y": 580, "attributes": ["- repo_url: str", "- ir_graph: dict"], "methods": ["+ scan_repository()", "+ write_5_md_docs()", "+ render_gif_mp4()"]},
+    {"id": "uml", "name": "ExcalidrawUMLSkill", "stereotype": "<<skill>>", "x": 960, "y": 580, "attributes": ["- diagram_type: str", "- roughness: float"], "methods": ["+ render_sequence()", "+ render_state_fsm()", "+ export_excalidraw()"]},
+    {"id": "guard", "name": "GuardrailHook", "stereotype": "<<interceptor>>", "x": 1500, "y": 580, "attributes": ["- matcher: Regex", "- policy: RuleSet"], "methods": ["+ pre_tool_use()", "+ deny(reason)"]},
+    {"id": "enc", "name": "FFmpegVideoEncoder", "stereotype": "<<service>>", "x": 690, "y": 900, "attributes": ["- fps: int = 24", "- codec: str = libx264"], "methods": ["+ encode_mp4(frames)", "+ encode_gif(frames)"]}
+  ],
+  "relations": [
+    {"from": "mindmap", "to": "base",  "kind": "inheritance", "label": "extends"},
+    {"from": "uml",     "to": "base",  "kind": "inheritance", "label": "extends"},
+    {"from": "mindmap", "to": "enc",   "kind": "composition", "label": "1..1 uses"},
+    {"from": "uml",     "to": "enc",   "kind": "composition", "label": "1..1 uses"},
+    {"from": "guard",   "to": "base",  "kind": "dependency",  "label": "validates"}
+  ]
+}
